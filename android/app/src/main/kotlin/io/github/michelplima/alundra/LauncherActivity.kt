@@ -242,6 +242,7 @@ class LauncherActivity : Activity() {
             1 -> when(Disco.edicao(this)) {
                 null -> R.string.sobre_importar
                 Disco.Edicao.USA -> R.string.sobre_patch
+                Disco.Edicao.ES -> R.string.sobre_es
                 else -> R.string.sobre_trocar
             }
             opcoes.lastIndex -> R.string.sobre_atualizar

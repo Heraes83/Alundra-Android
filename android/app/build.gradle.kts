@@ -33,13 +33,13 @@ android {
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "io.github.michelplima.alundra"
+        applicationId = "io.github.heraes83.alundra" // otro id: convive con la app original
         minSdk = 29
         targetSdk = 36
         // A cada release, aumente os dois. -PversaoTeste=0.0.1 faz um APK "antigo", para testar a atualização pelo app
-        versionCode = 5
-        versionName = findProperty("versaoTeste") as String? ?: "0.3.2"
-        buildConfigField("String", "REPOSITORIO", "\"MichelPLima/Alundra-Android\"") // onde o app procura atualizações
+        versionCode = (findProperty("numero") as String? ?: "1").toInt()
+        versionName = findProperty("versaoTeste") as String? ?: "0.4.0"
+        buildConfigField("String", "REPOSITORIO", "\"Heraes83/Alundra-Android\"") // onde o app procura atualizações
         ndk { abiFilters += "arm64-v8a" } // o motor só tem troca de contexto para ARM64
 
         buildConfigField("String", "PTBR_ARQUIVO", "\"${lerChave(jogo, """bin_name = "([^"]+)"""")}\"")
@@ -53,6 +53,10 @@ android {
         buildConfigField("String", "USA_ARQUIVO", "\"alundra-usa.bin\"")
         buildConfigField("long", "USA_TAMANHO", "600359760L")
         buildConfigField("String", "USA_SHA256", "\"44fea815b5198e1f5c9336b8b531e20c6e3ae09c969168e03c224c791b28768f\"")
+        // Alundra (Espana), SLES-01258. De esta copia se conoce el SHA-1, no el SHA-256
+        buildConfigField("String", "ES_ARQUIVO", "\"alundra-es.bin\"")
+        buildConfigField("long", "ES_TAMANHO", "606138624L")
+        buildConfigField("String", "ES_SHA1", "\"6f0bb5212e122436dfd3e899e79bbf4fd611f4d9\"")
     }
 
     buildTypes {

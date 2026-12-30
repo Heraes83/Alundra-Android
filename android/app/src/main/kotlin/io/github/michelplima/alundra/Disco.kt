@@ -25,6 +25,8 @@ object Disco {
         USA(BuildConfig.USA_ARQUIVO, BuildConfig.USA_TAMANHO, BuildConfig.USA_SHA256, "game-usa.toml", R.string.disco_usa, R.string.usa_ok),
         DE_USA(BuildConfig.DE_USA_ARQUIVO, BuildConfig.DE_USA_TAMANHO, BuildConfig.DE_USA_SHA256, "game-de-usa.toml", R.string.disco_de_usa, R.string.de_usa_ok),
         PTBR(BuildConfig.PTBR_ARQUIVO, BuildConfig.PTBR_TAMANHO, BuildConfig.PTBR_SHA256, "game.toml", R.string.disco_ptbr, R.string.ptbr_ok),
+        /** El disco español. Aquí [sha256] lleva su SHA-1, el único resumen publicado. */
+        ES(BuildConfig.ES_ARQUIVO, BuildConfig.ES_TAMANHO, BuildConfig.ES_SHA1, "game-es.toml", R.string.disco_es, R.string.es_ok),
     }
 
     private fun pasta(c: Context) = File(Arquivos.pasta(c), "disc")
@@ -36,7 +38,7 @@ object Disco {
         // Até a 0.1.0 o disco americano esperava o patch com este nome
         val antigo = File(pasta(c), "original.bin")
         if(antigo.length() == Edicao.USA.tamanho && antigo.renameTo(bin(c, Edicao.USA))) gravarCue(c, Edicao.USA)
-        return Edicao.entries.lastOrNull { bin(c, it).length() == it.tamanho && cue(c, it).isFile }
+        return Edicao.entries.lastOrNull { (it == Edicao.ES && bin(c, it).isFile || bin(c, it).length() == it.tamanho) && cue(c, it).isFile }
     }
 
     /** Importa um .bin, um .zip com ele ou o .xdelta, pelo conteúdo. Devolve o texto do resultado. */
@@ -54,6 +56,7 @@ object Disco {
                 comeca(0x50, 0x4B, 0x03, 0x04) -> importarZip(c, e, progresso)
                 comeca(0x52, 0x61, 0x72, 0x21) || comeca(0x37, 0x7A, 0xBC, 0xAF) -> R.string.disco_compactado
                 comeca(0x46, 0x49, 0x4C, 0x45) -> R.string.disco_cue // "FILE"
+                comeca(0x4D, 0x43, 0x6F, 0x6D, 0x70, 0x72) -> R.string.disco_chd // "MCompr"
                 comeca(0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0) -> copiar(c, e, progresso)
                 else -> R.string.disco_errado
             }
@@ -71,11 +74,11 @@ object Disco {
     }
 
     private fun copiar(c: Context, e: InputStream, progresso: (Int) -> Unit): Int {
-        val maior = Edicao.entries.maxOf { it.tamanho }
+        val maior = Edicao.entries.maxOf { it.tamanho } + (32L shl 20) // otra copia del disco español puede medir algo más
         if(!cabe(c, maior)) return R.string.sem_espaco
         val temp = File(pasta(c), "importando.parte")
         try {
-            val hash = gravar(temp) { saida ->
+            val resumos = gravar(temp) { saida ->
                 val b = ByteArray(1 shl 18)
                 var total = 0L
                 while(true) {
@@ -87,8 +90,11 @@ object Disco {
                     progresso((total * 1000 / maior).toInt())
                 }
             }
-            val edicao = Edicao.entries.find { it.sha256 == hash } ?: return R.string.disco_errado
-            return concluir(c, temp, edicao)
+            val edicao = Edicao.entries.find { it.sha256 in resumos }
+            if(edicao != null) return concluir(c, temp, edicao)
+            if(!ehEspanhol(temp)) return R.string.disco_errado
+            concluir(c, temp, Edicao.ES)
+            return R.string.es_outra
         } finally {
             temp.delete()
         }
@@ -96,18 +102,18 @@ object Disco {
 
     private fun aplicarPatch(c: Context, patch: InputStream, progresso: (Int) -> Unit): Int {
         if(edicao(c) != Edicao.USA) return R.string.patch_sem_disco
-        val possiveis = Edicao.entries - Edicao.USA // só o resultado diz de qual edição é o patch
+        val possiveis = listOf(Edicao.DE_USA, Edicao.PTBR) // só o resultado diz de qual edição é o patch
         val maior = possiveis.maxOf { it.tamanho }
         if(!cabe(c, maior)) return R.string.sem_espaco
         val temp = File(pasta(c), "importando.parte")
         try {
-            val hash = FileChannel.open(bin(c, Edicao.USA).toPath(), StandardOpenOption.READ).use { canal ->
+            val resumos = FileChannel.open(bin(c, Edicao.USA).toPath(), StandardOpenOption.READ).use { canal ->
                 val origem = canal.map(FileChannel.MapMode.READ_ONLY, 0, canal.size())
                 gravar(temp) { saida ->
                     Vcdiff(patch, origem).aplicar(saida) { progresso((it * 1000 / maior).toInt()) }
                 }
             }
-            val edicao = possiveis.find { it.sha256 == hash } ?: return R.string.patch_errado
+            val edicao = possiveis.find { it.sha256 in resumos } ?: return R.string.patch_errado
             return concluir(c, temp, edicao)
         } finally {
             temp.delete()
@@ -125,11 +131,20 @@ object Disco {
     private fun gravarCue(c: Context, e: Edicao) =
         cue(c, e).writeText("FILE \"${e.arquivo}\" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n")
 
-    private inline fun gravar(destino: File, escrever: (OutputStream) -> Unit): String {
+    /** Si el disco es el SLES-01258, aunque la copia no sea idéntica a la conocida: su ejecutable está en el directorio raíz. */
+    private fun ehEspanhol(f: File): Boolean {
+        val inicio = ByteArray(1 shl 20)
+        f.inputStream().use { e -> var n = 0; while(n < inicio.size) { val lido = e.read(inicio, n, inicio.size - n); if(lido < 0) break; n += lido } }
+        return "SLES_012.58" in String(inicio, Charsets.ISO_8859_1)
+    }
+
+    /** Devuelve el SHA-256 y el SHA-1 de lo escrito. */
+    private inline fun gravar(destino: File, escrever: (OutputStream) -> Unit): List<String> {
         destino.parentFile?.mkdirs()
         val hash = MessageDigest.getInstance("SHA-256")
-        DigestOutputStream(FileOutputStream(destino), hash).use(escrever)
-        return hash.digest().joinToString("") { "%02x".format(it) }
+        val sha1 = MessageDigest.getInstance("SHA-1")
+        DigestOutputStream(DigestOutputStream(FileOutputStream(destino), hash), sha1).use(escrever)
+        return listOf(hash, sha1).map { h -> h.digest().joinToString("") { "%02x".format(it) } }
     }
 
     private fun mover(de: File, para: File) {

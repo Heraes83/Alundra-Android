@@ -47,4 +47,17 @@
     <string name="atualizar_falhou">O Android não instalou a atualização. Nada mudou.</string>
     <string name="atualizar_corrompida">O download veio incompleto ou com defeito. Tente de novo.</string>
     <string name="atualizar_espaco">Falta espaço para a atualização. Libere um pouco e tente de novo.</string>
+    <string name="disco_es">Pronto (Espanha)</string>
+    <string name="es_ok">Alundra (Espanha) está pronto. Hora de sonhar!</string>
+    <string name="es_outra">Disco espanhol importado, mas a cópia não é a conhecida. Se o jogo falhar, extraia o disco de novo.</string>
+    <string name="sobre_es">O disco espanhol está pronto. Para jogar outra edição, escolha o .bin dela: ela troca o disco, e cada edição mantém os seus saves.</string>
+    <string name="disco_chd">Converta o .chd para .bin (chdman extractcd) e escolha o .bin.</string>
+    <string name="painel_titulo">Segunda tela (teste)</string>
+    <string name="painel_ajuda">Tire uma amostra quando a vida ou o dinheiro mudarem. Cada uma guarda a memória do console e uma foto do jogo.</string>
+    <string name="painel_amostra">Tirar amostra</string>
+    <string name="painel_salva">Amostra %1$d salva em Download/Alundra</string>
+    <string name="painel_falhou">Não deu para salvar: %1$s</string>
+    <string name="painel_vida">Vida: %1$s</string>
+    <string name="painel_dinheiro">Gilder: %1$s</string>
+    <string name="painel_localizar">ainda não localizado</string>
 </resources>

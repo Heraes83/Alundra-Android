@@ -6,7 +6,7 @@ import android.view.ContextThemeWrapper
 import java.util.Locale
 
 /**
- * Idioma das telas do app: português se o do aparelho for pt-BR, inglês para todos os outros. A escolha do próprio
+ * Idioma das telas do app: português se o do aparelho for pt-BR, espanhol se for espanhol, inglês para todos os outros. A escolha do próprio
  * Android não serve: ela também usa o português em pt-PT e quando ele é só o segundo idioma do aparelho.
  */
 object Idioma {
@@ -14,9 +14,11 @@ object Idioma {
 
     fun portugues() = doAparelho().let { it.language == "pt" && it.country == "BR" }
 
+    fun espanhol() = doAparelho().language == "es"
+
     /** Chamar em attachBaseContext, antes de qualquer uso dos recursos. */
     fun aplicar(tela: ContextThemeWrapper) = tela.applyOverrideConfiguration(Configuration().apply {
         fontScale = 0f // 0 = não mexer: só o idioma muda
-        setLocale(if(portugues()) doAparelho() else Locale.ENGLISH)
+        setLocale(if(portugues() || espanhol()) doAparelho() else Locale.ENGLISH)
     })
 }

@@ -48,4 +48,17 @@
     <string name="atualizar_falhou">Android did not install the update. Nothing changed.</string>
     <string name="atualizar_corrompida">The download came incomplete or damaged. Try again.</string>
     <string name="atualizar_espaco">Not enough space for the update. Free some space and try again.</string>
+    <string name="disco_es">Ready (Spain)</string>
+    <string name="es_ok">Alundra (Spain) is ready. Time to dream!</string>
+    <string name="es_outra">Spanish disc imported, but this copy is not the known one. If the game fails, dump your disc again.</string>
+    <string name="sobre_es">The Spanish disc is ready. To play another edition, pick its .bin: it replaces this one, and the saves of each edition are kept apart.</string>
+    <string name="disco_chd">Convert the .chd to .bin first (chdman extractcd), then pick the .bin.</string>
+    <string name="painel_titulo">Second screen (test)</string>
+    <string name="painel_ajuda">Take a sample when hearts or money change. Each one saves the console memory and a picture of the game.</string>
+    <string name="painel_amostra">Take sample</string>
+    <string name="painel_salva">Sample %1$d saved in Download/Alundra</string>
+    <string name="painel_falhou">Could not save: %1$s</string>
+    <string name="painel_vida">Health: %1$s</string>
+    <string name="painel_dinheiro">Gilder: %1$s</string>
+    <string name="painel_localizar">not located yet</string>
 </resources>

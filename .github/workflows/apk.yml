@@ -1,0 +1,44 @@
+# Compila el APK publico: motor + interprete, sin ningun dato ni codigo del juego. No necesita el disco.
+name: APK
+on:
+  push:
+    branches: [edicion-espanola]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Herramientas de Android
+        run: |
+          sudo apt-get update && sudo apt-get install -y ninja-build
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;28.2.13676358" "cmake;3.31.6"
+      - name: Parches del motor y del menu
+        run: |
+          git -C psxrecomp apply ../patches/psxrecomp.patch
+          git -C recomp-ui apply ../patches/recomp-ui.patch
+      - name: OpenBIOS
+        run: |
+          cmake -S psxrecomp/recompiler -B build/emissores -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/emissores --target psxrecomp-game psxrecomp-bios
+          python android/tools/gerar.py --so-bios
+      - name: APK
+        run: |
+          # Siempre la misma firma: si cambiara, Android obligaria a desinstalar y se perderian las partidas
+          mkdir -p ~/.android && cp android/firma-pruebas.keystore ~/.android/debug.keystore
+          cd android && bash gradlew --no-daemon testReleaseUnitTest assembleRelease -Pnumero=${{ github.run_number }} -PversaoTeste=0.4.${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alundra-thor-0.4.${{ github.run_number }}
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

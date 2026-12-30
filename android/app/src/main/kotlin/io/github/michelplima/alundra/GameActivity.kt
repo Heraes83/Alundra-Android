@@ -18,6 +18,7 @@ import java.io.File
 /** O jogo: SDLActivity + controles de toque. O SDL cuida de vídeo, áudio, controle físico e pausa em segundo plano. */
 class GameActivity : SDLActivity() {
     private var toque: ControlesDeToque? = null
+    private var painel: PainelInferior? = null
 
     // O SDL3 vai estático dentro da libmain.so
     override fun getLibraries() = arrayOf("main")
@@ -57,6 +58,18 @@ class GameActivity : SDLActivity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if(hasFocus) telaCheia()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if(mLayout == null || painel != null) return // sin mLayout, el motor no cargó
+        painel = PainelInferior.abrir(this, Disco.edicao(this)) { mSurface }
+    }
+
+    override fun onStop() {
+        painel?.dismiss()
+        painel = null
+        super.onStop()
     }
 
     override fun onPause() {

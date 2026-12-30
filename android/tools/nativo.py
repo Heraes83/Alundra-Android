@@ -107,6 +107,7 @@ def main():
     dados.mkdir(parents=True)
     shutil.copy2(BUILD / "game.toml", dados)
     shutil.copy2(RAIZ / "game-usa.toml", dados)
+    shutil.copy2(RAIZ / "game-es.toml", dados)
     # A Definitive Edition em ingles tem o mesmo menu e o mesmo jogo da PT-BR; muda so a pasta dos cartoes de memoria
     config, trocas = re.subn(r'(?m)^memcard_dir = "saves"$', 'memcard_dir = "saves/de-usa"',
                              (BUILD / "game.toml").read_text(encoding="utf-8"))

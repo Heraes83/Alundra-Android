@@ -24,4 +24,11 @@ object Ponte {
 
     /** Se o menu do motor está na tela: ele recebe os toques direto. */
     @JvmStatic external fun menuAberto(): Boolean
+
+    // mods/alundra_painel.c
+    /** Copia los 2 MB de RAM de la consola en [destino]. Devuelve los bytes copiados. */
+    @JvmStatic external fun copiarMemoria(destino: ByteArray): Int
+
+    /** Lee 16 bits de la RAM de la consola, o -1 si la dirección no vale. */
+    @JvmStatic external fun ler16(endereco: Int): Int
 }

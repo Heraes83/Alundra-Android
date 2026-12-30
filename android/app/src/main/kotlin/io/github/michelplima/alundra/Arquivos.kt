@@ -49,6 +49,6 @@ object Arquivos {
         }
         // O menu do jogo é em português; nos outros idiomas ele começa em inglês
         val idioma = File(pasta(c), "ui_language.txt")
-        if(!idioma.exists() && !Idioma.portugues()) idioma.writeText("en\n")
+        if(!idioma.exists() && !Idioma.portugues()) idioma.writeText(if(Idioma.espanhol()) "es\n" else "en\n")
     }
 }

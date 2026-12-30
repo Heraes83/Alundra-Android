@@ -24,16 +24,19 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--emissores", type=pathlib.Path, default=RAIZ / "build/emissores")
     a.add_argument("--processos", type=int, default=6)
+    a.add_argument("--so-bios", action="store_true", help="so a OpenBIOS: basta para o APK publico e dispensa o disco")
     a = a.parse_args()
     exe = ".exe" if sys.platform == "win32" else ""
     jogo, bios = a.emissores / f"psxrecomp-game{exe}", a.emissores / f"psxrecomp-bios{exe}"
-    if not CUE.is_file():
+    if not a.so_bios and not CUE.is_file():
         sys.exit(f"Falta {CUE}: rode android/tools/preparar_disco.py")
 
     # OpenBIOS: o carimbo diz ao CMake que esta em dia (senao ele tentaria compilar o emissor para o Android)
     saida = GERADO / "bios"
     saida.mkdir(parents=True, exist_ok=True)
     rodar(bios, "--config", "bios/OpenBIOS.toml", "--out-dir", saida, pasta=MOTOR)
+    if a.so_bios:
+        return
 
     rodar(jogo, "--config", "game.toml")
 

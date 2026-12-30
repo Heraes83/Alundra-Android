@@ -1,0 +1,34 @@
+# Alundra (Espana), SLES-01258: el disco PAL en castellano. Funciona como el americano (game-usa.toml): nada de este
+# disco esta compilado, todo corre en el interprete. Los mods (pantalla ancha, HUD, trucos) llevan direcciones de la
+# version USA y no se activan con este numero de serie. Cabecera del ejecutable: disc_probe.json de aitorcachero/alundra-recomp.
+
+[game]
+name = "Alundra"
+id = "SLES-01258"
+players = 1
+exe = "disc/SLES_012.58"
+disc = "disc/alundra-es.cue"
+load_address = "0x80020000"
+entry_pc = "0x800360F4"
+text_size = "0x0012B000"
+stack_base = "0x801FFFF0"
+
+# O motor exige este bloco para abrir o arquivo; os enderecos sao os mesmos nas duas edicoes.
+[recompiler]
+seeds = "seeds/menu_funcs.txt"
+strict = true
+
+# Cada edicao tem os seus cartoes de memoria
+[runtime]
+window_title = "Alundra"
+memcard_dir = "saves/es"
+overlay_cache = true
+# A faixa do executavel nao tem codigo compilado: roda da RAM, como os programas que o jogo carrega depois.
+overlay_region_floor = "0x00010000"
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
