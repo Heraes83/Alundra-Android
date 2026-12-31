@@ -59,6 +59,15 @@ android {
         buildConfigField("String", "ES_SHA1", "\"6f0bb5212e122436dfd3e899e79bbf4fd611f4d9\"")
     }
 
+    // La firma va en el proyecto. Si se deja la del equipo que compila, cada APK de GitHub sale con una distinta y
+    // Android no deja instalarlo encima del anterior
+    signingConfigs.getByName("debug") {
+        storeFile = raiz.resolve("android/firma-pruebas.keystore")
+        storePassword = "android"
+        keyAlias = "androiddebugkey"
+        keyPassword = "android"
+    }
+
     buildTypes {
         // A mesma chave do debug: um APK atualiza o outro sem desinstalar, o que apagaria os saves
         getByName("release") { signingConfig = signingConfigs.getByName("debug") }

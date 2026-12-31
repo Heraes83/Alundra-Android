@@ -34,9 +34,13 @@ jobs:
           python android/tools/gerar.py --so-bios
       - name: APK
         run: |
-          # Siempre la misma firma: si cambiara, Android obligaria a desinstalar y se perderian las partidas
-          mkdir -p ~/.android && cp android/firma-pruebas.keystore ~/.android/debug.keystore
           cd android && bash gradlew --no-daemon assembleRelease -Pnumero=${{ github.run_number }} -PversaoTeste=0.4.${{ github.run_number }}
+      - name: Comprobar la firma
+        run: |
+          echo "Firmas creadas por el equipo:"; find ~ -name debug.keystore -not -path '*/work/*' 2>/dev/null || true
+          esperada=$(keytool -list -v -keystore android/firma-pruebas.keystore -storepass android | grep -oP 'SHA256: \K.*' | tr -d ':' | tr 'A-F' 'a-f')
+          real=$("$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner" verify --print-certs android/app/build/outputs/apk/release/*.apk | grep -oP 'SHA-256 digest: \K.*' | head -1)
+          echo "esperada $esperada"; echo "real     $real"; test -n "$real" && test "$esperada" = "$real"
       - uses: actions/upload-artifact@v4
         with:
           name: alundra-thor-0.4.${{ github.run_number }}
