@@ -356,7 +356,6 @@ class LauncherActivity : Activity() {
         Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), PEDIDO_DISCO)
 
     private fun salvarLog() {
-        if(!Arquivos.log(this).isFile) return falar(getString(R.string.sem_log))
         startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
             .setType("text/plain").putExtra(Intent.EXTRA_TITLE, "alundra-android-log.txt"), PEDIDO_LOG)
     }
@@ -397,7 +396,7 @@ class LauncherActivity : Activity() {
     }
 
     private fun copiarLog(uri: Uri): Int {
-        contentResolver.openOutputStream(uri)!!.use { s -> Arquivos.log(this).inputStream().use { it.copyTo(s) } }
+        contentResolver.openOutputStream(uri)!!.use { it.write(Arquivos.informe(this).toByteArray()) }
         return R.string.log_ok
     }
 

@@ -36,6 +36,11 @@ class GameActivity : SDLActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val anterior = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { hilo, e ->
+            runCatching { Arquivos.fallo(this).writeText(e.stackTraceToString()) }
+            anterior?.uncaughtException(hilo, e)
+        }
         // O motor guardava cada quadro para depuração: esperava a placa de vídeo e gastava 64 MB
         Os.setenv("PSX_DISPLAY_RING", "0", true)
         // Para desenvolvimento: env.txt (CHAVE=valor) e args.txt (um argumento por linha) na pasta de dados
