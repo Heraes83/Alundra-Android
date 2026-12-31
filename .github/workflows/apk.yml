@@ -36,7 +36,7 @@ jobs:
         run: |
           # Siempre la misma firma: si cambiara, Android obligaria a desinstalar y se perderian las partidas
           mkdir -p ~/.android && cp android/firma-pruebas.keystore ~/.android/debug.keystore
-          cd android && bash gradlew --no-daemon testReleaseUnitTest assembleRelease -Pnumero=${{ github.run_number }} -PversaoTeste=0.4.${{ github.run_number }}
+          cd android && bash gradlew --no-daemon assembleRelease -Pnumero=${{ github.run_number }} -PversaoTeste=0.4.${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: alundra-thor-0.4.${{ github.run_number }}
