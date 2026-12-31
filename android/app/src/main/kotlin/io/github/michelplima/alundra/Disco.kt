@@ -30,7 +30,7 @@ object Disco {
     }
 
     private fun pasta(c: Context) = File(Arquivos.pasta(c), "disc")
-    private fun bin(c: Context, e: Edicao) = File(pasta(c), e.arquivo)
+    fun bin(c: Context, e: Edicao) = File(pasta(c), e.arquivo)
     fun cue(c: Context, e: Edicao) = File(pasta(c), e.arquivo.removeSuffix(".bin") + ".cue")
 
     /** A edição importada. Os arquivos só ganham o nome final depois de conferidos, então o tamanho basta. */
