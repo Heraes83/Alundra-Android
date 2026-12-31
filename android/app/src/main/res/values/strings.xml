@@ -53,12 +53,18 @@
     <string name="es_outra">Spanish disc imported, but this copy is not the known one. If the game fails, dump your disc again.</string>
     <string name="sobre_es">The Spanish disc is ready. To play another edition, pick its .bin: it replaces this one, and the saves of each edition are kept apart.</string>
     <string name="disco_chd">Convert the .chd to .bin first (chdman extractcd), then pick the .bin.</string>
-    <string name="painel_titulo">Second screen (test)</string>
-    <string name="painel_ajuda">Take a sample when hearts or money change. Each one saves the console memory and a picture of the game.</string>
     <string name="painel_amostra">Take sample</string>
     <string name="painel_salva">Sample %1$d saved in Download/Alundra</string>
     <string name="painel_falhou">Could not save: %1$s</string>
-    <string name="painel_vida">Health: %1$s</string>
-    <string name="painel_dinheiro">Gilder: %1$s</string>
-    <string name="painel_localizar">not located yet</string>
+    <string name="painel_vida">Health</string>
+    <string name="painel_magia">Magic</string>
+    <string name="painel_dinheiro">Gilder</string>
+    <string name="painel_ervas">Herbs</string>
+    <string name="painel_chaves">Keys</string>
+    <string name="painel_falcoes">Falcons</string>
+    <string name="painel_armas">Weapons</string>
+    <string name="painel_roupa">Armor and boots</string>
+    <string name="painel_objetos">Items</string>
+    <string name="painel_espera">Start or load a game\nto see your status here.</string>
+    <string name="painel_sem_mapa">The data of this disc is not known.</string>
 </resources>

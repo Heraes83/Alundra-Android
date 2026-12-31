@@ -52,12 +52,18 @@
     <string name="es_outra">Disco espanhol importado, mas a cópia não é a conhecida. Se o jogo falhar, extraia o disco de novo.</string>
     <string name="sobre_es">O disco espanhol está pronto. Para jogar outra edição, escolha o .bin dela: ela troca o disco, e cada edição mantém os seus saves.</string>
     <string name="disco_chd">Converta o .chd para .bin (chdman extractcd) e escolha o .bin.</string>
-    <string name="painel_titulo">Segunda tela (teste)</string>
-    <string name="painel_ajuda">Tire uma amostra quando a vida ou o dinheiro mudarem. Cada uma guarda a memória do console e uma foto do jogo.</string>
     <string name="painel_amostra">Tirar amostra</string>
     <string name="painel_salva">Amostra %1$d salva em Download/Alundra</string>
     <string name="painel_falhou">Não deu para salvar: %1$s</string>
-    <string name="painel_vida">Vida: %1$s</string>
-    <string name="painel_dinheiro">Gilder: %1$s</string>
-    <string name="painel_localizar">ainda não localizado</string>
+    <string name="painel_vida">Vida</string>
+    <string name="painel_magia">Magia</string>
+    <string name="painel_dinheiro">Dinheiro</string>
+    <string name="painel_ervas">Ervas</string>
+    <string name="painel_chaves">Chaves</string>
+    <string name="painel_falcoes">Falcões</string>
+    <string name="painel_armas">Armas</string>
+    <string name="painel_roupa">Armaduras e botas</string>
+    <string name="painel_objetos">Objetos</string>
+    <string name="painel_espera">Comece ou carregue uma partida\npara ver seus dados aqui.</string>
+    <string name="painel_sem_mapa">Não conheço os dados deste disco.</string>
 </resources>
