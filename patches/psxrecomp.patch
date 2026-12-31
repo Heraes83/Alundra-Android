@@ -2828,3 +2828,17 @@ index f1110c5a..cfa9a2b7 100644
                  memcard_read_sector(mc_slot, mc_sector, mc_data);
              } else {
                  memset(mc_data, 0xFF, 128);
+diff --git a/runtime/src/mod_packages.cpp b/runtime/src/mod_packages.cpp
+index 4d285bc..e741e1e 100644
+--- a/runtime/src/mod_packages.cpp
++++ b/runtime/src/mod_packages.cpp
+@@ -3937,6 +3937,9 @@ ModResolution ModPackageManager::resolve(const std::string& game_id,
+         if (!has_enabled_feature(*package, selection)) continue;
+         std::string target_reason;
+         if (!target_matches(*package, game_id, exe_sha256, disc_sha256, disc_files, target_reason)) {
++            /* The app ships one bundled set for several discs. A bundled package made for another disc is
++             * left out of this session; the player's choice in state.toml stays as it is. */
++            if (package->origin == ModPackageOrigin::Bundled) continue;
+             result.errors.push_back("package does not target this game/image: " + id +
+                 (target_reason.empty() ? "" : " (" + target_reason + ")"));
+             continue;
